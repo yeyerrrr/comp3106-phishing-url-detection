@@ -1,0 +1,13 @@
+feature,mean_legitimate,mean_phishing
+url_length,27.229,46.239
+host_length,19.229,24.462
+num_dots,2.162,2.385
+num_hyphens,0.083,0.707
+num_digits,0.051,4.338
+num_subdomains,0.162,0.743
+num_special,0,0.442
+num_suspicious_words,0.004,0.094
+is_https,1,0.487
+has_ip,0,0.006
+has_at,0,0.015
+has_double_slash,0,0.009
