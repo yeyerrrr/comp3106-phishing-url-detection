@@ -13,9 +13,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 RESULTS_DIR = "results"
-MODELS = ["Naive Bayes", "Fuzzy (Godel)", "Fuzzy (Goguen)", "Decision tree"]
-COLOURS = ["#257de0", "#f47230", "#00b894", "#f2a600"]
-HATCHES = ["", "//", "\\\\", ".."]
+MODELS = ["Naive Bayes", "Naive Bayes (binned)", "Fuzzy (Godel)", "Fuzzy (Goguen)", "Decision tree"]
+COLOURS = ["#257de0", "#ee7fac", "#f47230", "#00b894", "#f2a600"]
+HATCHES = ["", "xx", "//", "\\\\", ".."]
 
 
 def read_csv(filename):
@@ -25,21 +25,21 @@ def read_csv(filename):
 
 def bar_chart(rows, metric, title, filename):
     splits = list(dict.fromkeys(row["split"] for row in rows))
-    width = 0.2
+    width = 0.16
     fig, ax = plt.subplots(figsize=(8, 5))
     for i, model in enumerate(MODELS):
         values = [float(row[metric]) for split in splits for row in rows
                   if row["split"] == split and row["model"] == model]
-        positions = [s + (i - 1.5) * width for s in range(len(splits))]
+        positions = [s + (i - 2) * width for s in range(len(splits))]
         bars = ax.bar(positions, values, width * 0.9, label=model, color=COLOURS[i],
                       hatch=HATCHES[i], edgecolor="white")
-        ax.bar_label(bars, fmt="%.3f", fontsize=7, padding=2)
+        ax.bar_label(bars, fmt="%.2f", fontsize=6.5, padding=2)
     ax.set_xticks(range(len(splits)))
     ax.set_xticklabels([split.replace(", ", ",\n") for split in splits])
     ax.set_ylabel(metric.capitalize())
     ax.set_ylim(0, 1.08)
     ax.set_title(title)
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=4, fontsize=8, frameon=False)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=5, fontsize=8, frameon=False)
     ax.grid(axis="y", color="#dddddd", linewidth=0.8)
     ax.set_axisbelow(True)
     for side in ("top", "right"):
