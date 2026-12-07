@@ -1,0 +1,6 @@
+model,accuracy,precision,recall,f1
+Naive Bayes,0.7913,0.9582,0.5359,0.6874
+Naive Bayes (binned),0.9518,0.9662,0.9197,0.9424
+Fuzzy (Godel),0.9354,0.9854,0.8619,0.9195
+Fuzzy (Goguen),0.9353,0.9854,0.8618,0.9194
+Decision tree,0.9973,0.9994,0.9944,0.9969

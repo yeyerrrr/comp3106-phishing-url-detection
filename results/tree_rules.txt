@@ -1,0 +1,48 @@
+Decision tree, max depth 27 (first 4 levels shown)
+
+|--- is_https <= 0.50
+|   |--- class: 1
+|--- is_https >  0.50
+|   |--- num_digits <= 0.50
+|   |   |--- url_length <= 39.50
+|   |   |   |--- num_dots <= 1.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- num_dots >  1.50
+|   |   |   |   |--- num_subdomains <= 0.50
+|   |   |   |   |   |--- truncated branch of depth 23
+|   |   |   |   |--- num_subdomains >  0.50
+|   |   |   |   |   |--- truncated branch of depth 19
+|   |   |--- url_length >  39.50
+|   |   |   |--- num_subdomains <= 0.50
+|   |   |   |   |--- host_length <= 31.50
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- host_length >  31.50
+|   |   |   |   |   |--- truncated branch of depth 12
+|   |   |   |--- num_subdomains >  0.50
+|   |   |   |   |--- url_length <= 42.50
+|   |   |   |   |   |--- truncated branch of depth 9
+|   |   |   |   |--- url_length >  42.50
+|   |   |   |   |   |--- truncated branch of depth 12
+|   |--- num_digits >  0.50
+|   |   |--- url_length <= 30.50
+|   |   |   |--- num_subdomains <= 0.50
+|   |   |   |   |--- num_dots <= 1.50
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- num_dots >  1.50
+|   |   |   |   |   |--- truncated branch of depth 14
+|   |   |   |--- num_subdomains >  0.50
+|   |   |   |   |--- num_dots <= 2.50
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- num_dots >  2.50
+|   |   |   |   |   |--- truncated branch of depth 9
+|   |   |--- url_length >  30.50
+|   |   |   |--- url_length <= 33.50
+|   |   |   |   |--- num_subdomains <= 0.50
+|   |   |   |   |   |--- truncated branch of depth 6
+|   |   |   |   |--- num_subdomains >  0.50
+|   |   |   |   |   |--- truncated branch of depth 8
+|   |   |   |--- url_length >  33.50
+|   |   |   |   |--- url_length <= 37.50
+|   |   |   |   |   |--- truncated branch of depth 10
+|   |   |   |   |--- url_length >  37.50
+|   |   |   |   |   |--- truncated branch of depth 9

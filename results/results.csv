@@ -1,0 +1,16 @@
+split,model,accuracy,precision,recall,f1,tp,fp,fn,tn,ms_per_url
+Random split,Naive Bayes,0.7921,0.9598,0.5369,0.6886,10840,454,9349,26516,0.0183
+Random split,Naive Bayes (binned),0.9516,0.9665,0.9187,0.942,18547,642,1642,26328,0.0159
+Random split,Fuzzy (Godel),0.9353,0.9837,0.8631,0.9195,17426,289,2763,26681,0.0107
+Random split,Fuzzy (Goguen),0.9353,0.9837,0.8631,0.9195,17425,289,2764,26681,0.0099
+Random split,Decision tree,0.9978,0.9996,0.9953,0.9974,20095,9,94,26961,0.0936
+Unseen domains,Naive Bayes,0.7712,0.975,0.5513,0.7043,13434,345,10935,24581,0.0182
+Unseen domains,Naive Bayes (binned),0.9466,0.9801,0.9105,0.944,22187,451,2182,24475,0.0161
+Unseen domains,Fuzzy (Godel),0.9282,0.9948,0.8593,0.9221,20941,109,3428,24817,0.0108
+Unseen domains,Fuzzy (Goguen),0.9281,0.9948,0.859,0.9219,20932,109,3437,24817,0.0099
+Unseen domains,Decision tree,0.9974,0.9997,0.9951,0.9974,24250,7,119,24919,0.0943
+"Random split, no is_https/num_special",Naive Bayes,0.7869,0.9121,0.5559,0.6908,11223,1082,8966,25888,0.0184
+"Random split, no is_https/num_special",Naive Bayes (binned),0.8145,0.937,0.6074,0.737,12263,824,7926,26146,0.0164
+"Random split, no is_https/num_special",Fuzzy (Godel),0.7671,0.9705,0.4702,0.6335,9493,289,10696,26681,0.0111
+"Random split, no is_https/num_special",Fuzzy (Goguen),0.7671,0.9705,0.4702,0.6335,9493,289,10696,26681,0.0104
+"Random split, no is_https/num_special",Decision tree,0.992,0.9981,0.9831,0.9905,19848,38,341,26932,0.0943
