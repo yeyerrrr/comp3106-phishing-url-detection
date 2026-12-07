@@ -6,6 +6,8 @@ from src.data import k_folds, take
 from src.evaluate import metrics
 from src.features import FEATURE_NAMES
 
+MAX_REASON_STEPS = 4
+
 
 class DecisionTree:
     def __init__(self, max_depth=None):
@@ -17,6 +19,10 @@ class DecisionTree:
 
     def predict(self, x):
         return int(self.model.predict([x])[0])
+
+    def predict_proba(self, x):
+        # fraction of phishing training URLs in the leaf this URL ends up in
+        return float(self.model.predict_proba([x])[0][1])
 
     def predict_many(self, X):
         return [int(p) for p in self.model.predict(X)]
@@ -36,6 +42,10 @@ class DecisionTree:
             else:
                 steps.append(f"{name} > {threshold:g}")
                 node = tree.children_right[node]
+        # only show the first few splits, since a deep tree can have 20+
+        if len(steps) > MAX_REASON_STEPS:
+            hidden = len(steps) - MAX_REASON_STEPS
+            steps = steps[:MAX_REASON_STEPS] + [f"... ({hidden} more)"]
         return " -> ".join(steps)
 
     def rules_text(self, max_depth=4):
