@@ -65,6 +65,9 @@ def score_of(model, x):
 
 
 def check_url(models, url):
+    # a browser treats a typed address like "carleton.ca" as https, so we do the same
+    if "://" not in url:
+        url = "https://" + url
     x = extract_features(url)
     print(f"\nURL: {url}")
     print("Features: " + ", ".join(f"{name}={value:g}" for name, value in zip(FEATURE_NAMES, x)))
